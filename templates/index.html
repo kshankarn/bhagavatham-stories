@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- Primary Meta Tags -->
+    <title>{{ story.title }} - Canto {{ story.canto }} Chapter {{ story.chapter }} | Srimad Bhagavatam</title>
+    <meta name="title" content="{{ story.title }} - Canto {{ story.canto }} Chapter {{ story.chapter }} | Srimad Bhagavatam">
+    <meta name="description" content="Read {{ story.title }} from Srimad Bhagavatam Canto {{ story.canto }}, Chapter {{ story.chapter }}. Daily spiritual wisdom and sacred stories from ancient Vedic literature.">
+    <meta name="keywords" content="Srimad Bhagavatam, Bhagavatam stories, {{ story.title }}, Krishna, Vedic literature, Hindu scriptures, spiritual stories, Canto {{ story.canto }}, Chapter {{ story.chapter }}">
+    <meta name="author" content="Srimad Bhagavatam Stories">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="{{ request.url }}">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="{{ request.url }}">
+    <meta property="og:title" content="{{ story.title }} - Canto {{ story.canto }} Chapter {{ story.chapter }}">
+    <meta property="og:description" content="Read {{ story.title }} from Srimad Bhagavatam. Daily spiritual wisdom and sacred stories from ancient Vedic literature.">
+    {% if story.image %}
+    <meta property="og:image" content="{{ story.image }}">
+    {% endif %}
+    <meta property="og:site_name" content="Srimad Bhagavatam Stories">
+    <meta property="article:published_time" content="{{ date }}">
+    <meta property="article:section" content="Spiritual Literature">
+    <meta property="article:tag" content="Srimad Bhagavatam">
+    
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="{{ request.url }}">
+    <meta property="twitter:title" content="{{ story.title }} - Canto {{ story.canto }} Chapter {{ story.chapter }}">
+    <meta property="twitter:description" content="Read {{ story.title }} from Srimad Bhagavatam. Daily spiritual wisdom from ancient Vedic literature.">
+    {% if story.image %}
+    <meta property="twitter:image" content="{{ story.image }}">
+    {% endif %}
+    
+    <!-- Structured Data / Schema.org -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": "{{ story.title }}",
+      "description": "{{ story.title }} from Srimad Bhagavatam Canto {{ story.canto }}, Chapter {{ story.chapter }}",
+      {% if story.image %}
+      "image": "{{ story.image }}",
+      {% endif %}
+      "author": {
+        "@type": "Organization",
+        "name": "Srimad Bhagavatam Stories"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Srimad Bhagavatam Stories",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "{{ request.url_root }}static/logo.png"
+        }
+      },
+      "datePublished": "{{ date }}",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "{{ request.url }}"
+      },
+      "articleSection": "Spiritual Literature",
+      "keywords": "Srimad Bhagavatam, {{ story.title }}, Canto {{ story.canto }}, Chapter {{ story.chapter }}, Krishna, Vedic literature",
+      "isPartOf": {
+        "@type": "Book",
+        "name": "Srimad Bhagavatam",
+        "bookEdition": "Canto {{ story.canto }}"
+      }
+    }
+    </script>
+    
+    <!-- Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-95M74S5CX6"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-95M74S5CX6');
+    </script>
+    
+    <title>Daily Bhagavatham Stories</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #5a4a7a 0%, #764ba2 100%);
+            color: white;
+            padding: 0;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 1.5em;
+            margin: 0;
+            padding: 15px 20px 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .header .subtitle {
+            font-size: 0.85em;
+            opacity: 0.9;
+            font-style: italic;
+            margin: 0;
+            padding-bottom: 10px;
+        }
+
+        .date-badge {
+            display: none;
+        }
+
+        .content {
+            padding: 20px 30px;
+        }
+
+        .story-title {
+            color: #764ba2;
+            font-size: 2em;
+            margin-bottom: 25px;
+            text-align: center;
+            border-bottom: 3px solid #f093fb;
+            padding-bottom: 15px;
+        }
+
+        .story-content {
+            color: #333;
+            font-size: 1.1em;
+            text-align: justify;
+        }
+
+        .story-content p {
+            margin-bottom: 20px;
+            text-indent: 2em;
+        }
+
+        .story-content p:first-of-type::first-letter {
+            font-size: 3em;
+            font-weight: bold;
+            float: left;
+            line-height: 0.9;
+            margin: 5px 10px 0 0;
+            color: #764ba2;
+        }
+
+        .footer {
+            background: #f8f9fa;
+            padding: 20px 30px;
+            text-align: center;
+            color: #666;
+            border-top: 1px solid #eee;
+        }
+
+        .footer p {
+            margin: 5px 0;
+            font-size: 0.9em;
+        }
+
+        .om-symbol {
+            font-size: 1.3em;
+            margin-bottom: 5px;
+            color: white;
+        }
+
+        .canto-chapter {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            display: inline-block;
+            padding: 10px 25px;
+            border-radius: 25px;
+            margin-bottom: 20px;
+            font-size: 1em;
+            font-weight: bold;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 15px rgba(118, 75, 162, 0.3);
+        }
+
+        .next-change {
+            background: rgba(118, 75, 162, 0.1);
+            padding: 10px 20px;
+            border-radius: 10px;
+            margin-top: 15px;
+            font-size: 0.85em;
+            color: #764ba2;
+            border: 2px dashed #764ba2;
+        }
+
+        .selector-bar {
+            margin: 15px auto 10px;
+            padding: 15px 20px;
+            background: #f5f1fb;
+            border: 1px solid #e6dcff;
+            border-radius: 12px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px 12px;
+            max-width: 550px;
+        }
+
+        .selector-group {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+
+        .selector-group label {
+            font-weight: 600;
+            color: #4a3d6b;
+            font-size: 0.8em;
+        }
+
+        .selector-bar select {
+            padding: 7px 10px;
+            border-radius: 6px;
+            border: 1px solid #cfc3f6;
+            font-size: 0.85em;
+        }
+
+        .selector-bar button {
+            grid-column: 1 / -1;
+            padding: 10px 16px;
+            border-radius: 6px;
+            border: none;
+            font-size: 0.9em;
+            font-weight: 600;
+            background: #764ba2;
+            color: white;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(118, 75, 162, 0.25);
+            transition: all 0.2s ease;
+            margin-top: 6px;
+        }
+
+        .selector-bar button:hover {
+            background: #5a3a8a;
+            transform: translateY(-1px);
+        }
+
+
+
+        .nav-links {
+            margin: 10px auto 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            color: #4a3d6b;
+            font-weight: 600;
+        }
+
+        .nav-links a {
+            color: #5b4ca7;
+            text-decoration: none;
+            padding: 8px 12px;
+            border-radius: 8px;
+            background: #f0ecff;
+            border: 1px solid #e0d9ff;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+
+            .header {
+                padding: 30px 20px;
+            }
+
+            .header h1 {
+                font-size: 1.8em;
+            }
+
+            .header .subtitle {
+                font-size: 1em;
+            }
+
+            .story-title {
+                font-size: 1.5em;
+            }
+
+            .content {
+                padding: 30px 20px;
+            }
+
+            .story-content {
+                font-size: 1em;
+            }
+
+            /* Mobile-friendly selector bar */
+            .selector-bar {
+                padding: 15px;
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            .selector-bar form {
+                width: 100%;
+                flex-direction: column !important;
+                gap: 12px !important;
+            }
+
+            .selector-bar label {
+                font-size: 0.95em;
+                width: 100%;
+                text-align: left;
+            }
+
+            .selector-bar select {
+                width: 100%;
+                padding: 12px 15px;
+                font-size: 1em;
+                border: 2px solid #764ba2;
+                background: white;
+            }
+
+            .selector-bar button {
+                width: 100%;
+                padding: 14px 20px;
+                font-size: 1.1em;
+                font-weight: bold;
+                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                box-shadow: 0 6px 20px rgba(118, 75, 162, 0.4);
+                transition: transform 0.2s, box-shadow 0.2s;
+            }
+
+            .selector-bar button:active {
+                transform: scale(0.98);
+                box-shadow: 0 3px 10px rgba(118, 75, 162, 0.3);
+            }
+
+            /* Mobile navigation links */
+            .nav-links {
+                font-size: 0.9em;
+                gap: 8px;
+            }
+
+            .nav-links a {
+                padding: 10px 15px;
+                font-size: 0.95em;
+            }
+
+            .nav-links span {
+                width: 100%;
+                text-align: center;
+                font-size: 0.85em;
+            }
+
+            /* Canto-chapter badge */
+            .canto-chapter {
+                padding: 8px 20px;
+                font-size: 0.9em;
+            }
+
+            /* Footer adjustments */
+            .footer {
+                padding: 20px 15px;
+                font-size: 0.9em;
+            }
+
+            .next-change {
+                font-size: 0.8em;
+                padding: 8px 15px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header h1 {
+                font-size: 1.5em;
+            }
+
+            .header .subtitle {
+                font-size: 0.9em;
+            }
+
+            .story-title {
+                font-size: 1.3em;
+            }
+
+            .story-content {
+                font-size: 0.95em;
+                text-align: left;
+            }
+
+            .story-content p:first-of-type::first-letter {
+                font-size: 2.5em;
+            }
+        }
+
+        /* Floating Feedback Button */
+        .feedback-button {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1em;
+            box-shadow: 0 8px 25px rgba(118, 75, 162, 0.4);
+            transition: transform 0.3s, box-shadow 0.3s;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .feedback-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(118, 75, 162, 0.5);
+        }
+
+        .feedback-button:active {
+            transform: translateY(-1px);
+        }
+
+        @media (max-width: 768px) {
+            .feedback-button {
+                bottom: 20px;
+                right: 20px;
+                padding: 12px 20px;
+                font-size: 0.9em;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .feedback-button {
+                bottom: 15px;
+                right: 15px;
+                padding: 10px 18px;
+                font-size: 0.85em;
+            }
+        }
+
+
+        }
+
+        .nav-menu {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 8px 0;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            backdrop-filter: blur(10px);
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .nav-item {
+            position: relative;
+        }
+
+        .nav-link {
+            color: white;
+            text-decoration: none;
+            font-size: 0.85em;
+            font-weight: 600;
+            padding: 6px 12px;
+            display: inline-block;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .nav-link:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: white;
+            min-width: 350px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+            z-index: 1000;
+            margin-top: 5px;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .nav-item:hover .dropdown-content {
+            display: block;
+        }
+
+        .dropdown-content a {
+            color: #764ba2;
+            padding: 12px 20px;
+            text-decoration: none;
+            display: block;
+            transition: all 0.2s ease;
+            border-bottom: 1px solid #f0ecff;
+            font-size: 0.95em;
+        }
+
+        .dropdown-content a:first-child {
+            border-radius: 10px 10px 0 0;
+        }
+
+        .dropdown-content a:last-child {
+            border-bottom: none;
+            border-radius: 0 0 10px 10px;
+        }
+
+        .dropdown-content a:hover {
+            background: #764ba2;
+            color: white;
+            padding-left: 25px;
+        }
+
+        @media (max-width: 768px) {
+            .nav-menu {
+                gap: 15px;
+                padding: 10px;
+            }
+            
+            .nav-link {
+                padding: 8px 15px;
+                font-size: 0.9em;
+            }
+            
+            .dropdown-content {
+                min-width: 280px;
+                font-size: 0.9em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container" role="main" itemscope itemtype="https://schema.org/Article">
+        <header class="header">
+            <div class="om-symbol" aria-hidden="true">ॐ</div>
+            <h1 itemprop="headline">Bhagavatham Stories</h1>
+            <p class="subtitle">Timeless Wisdom from the Sacred Scripture</p>
+            <div class="date-badge">{{ date }}</div>
+            
+            <nav class="nav-menu" role="navigation">
+                <div class="nav-item">
+                    <a href="/" class="nav-link">🏠 Home</a>
+                </div>
+                <div class="nav-item">
+                    <a href="https://docs.google.com/forms/d/e/1FAIpQLSeSjWaX7p7PqswH7nOLQlO_txp3W9W_XRi-jNCWUU4oXD9MdA/viewform" target="_blank" rel="noopener" class="nav-link">💬 Feedback</a>
+                </div>
+            </nav>
+        </header>
+
+        <article class="content" itemprop="articleBody">
+            <div class="selector-bar">
+                <form method="get" action="/" id="chapterForm">
+                    <div class="selector-group">
+                        <label for="canto">Canto:</label>
+                        <select id="canto" name="canto" onchange="loadChapters()">
+                            {% for c in cantos %}
+                                <option value="{{ c }}" {% if c == story.canto %}selected{% endif %}>Canto {{ c }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    
+                    <div class="selector-group">
+                        <label for="chapter">Chapter:</label>
+                        <select id="chapter" name="chapter">
+                            {% for ch in current_canto_chapters %}
+                                <option value="{{ ch.chapter }}" {% if ch.chapter == story.chapter %}selected{% endif %}>
+                                    Chapter {{ ch.chapter }}: {{ ch.title }}
+                                </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    
+                    <button type="submit">Go</button>
+                </form>
+            </div>
+
+            <nav class="nav-links" aria-label="Chapter navigation" itemscope itemtype="https://schema.org/BreadcrumbList">
+                <a href="{{ url_for('home', canto=prev_story.canto, chapter=prev_story.chapter) }}" 
+                   rel="prev" 
+                   aria-label="Previous chapter: {{ prev_story.title }}">← Previous</a>
+                <span itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+                    <meta itemprop="position" content="{{ story.canto }}">
+                    Canto {{ story.canto }} • Chapter {{ story.chapter }} of {{ total_chapters }} total
+                </span>
+                <a href="{{ url_for('home', canto=next_story.canto, chapter=next_story.chapter) }}" 
+                   rel="next" 
+                   aria-label="Next chapter: {{ next_story.title }}">Next →</a>
+            </nav>
+
+            <div style="text-align: center;">
+                <span class="canto-chapter">Canto {{ story.canto }} • Chapter {{ story.chapter }}</span>
+            </div>
+            
+            <h2 class="story-title" itemprop="name">{{ story.title }}</h2>
+            <div class="story-content" itemprop="text">
+                {{ story.content|safe }}
+            </div>
+        </article>
+
+        <footer class="footer" role="contentinfo" itemscope itemtype="https://schema.org/WPFooter">
+            <p><strong>Srimad Bhagavatam</strong> - The Beautiful Story of the Supreme Lord</p>
+            <p style="margin-top: 10px;">Explore timeless wisdom from ancient Vedic literature</p>
+            <p style="margin-top: 10px; font-style: italic;">Hare Krishna 🙏</p>
+        </div>
+    </div>
+
+    <script>
+        function loadChapters() {
+            const cantoSelect = document.getElementById('canto');
+            const chapterSelect = document.getElementById('chapter');
+            const selectedCanto = cantoSelect.value;
+            
+            // Clear current options
+            chapterSelect.innerHTML = '<option value="">Loading...</option>';
+            
+            // Fetch chapters for selected canto
+            fetch(`/api/chapters/${selectedCanto}`)
+                .then(response => response.json())
+                .then(chapters => {
+                    chapterSelect.innerHTML = '';
+                    chapters.forEach(ch => {
+                        const option = document.createElement('option');
+                        option.value = ch.chapter;
+                        option.textContent = `Chapter ${ch.chapter}: ${ch.title}`;
+                        chapterSelect.appendChild(option);
+                    });
+                })
+                .catch(error => {
+                    console.error('Error loading chapters:', error);
+                    chapterSelect.innerHTML = '<option value="">Error loading chapters</option>';
+                });
+        }
+    </script>
+
+    <!-- Floating Feedback Button -->
+    <a href="https://docs.google.com/forms/d/e/1FAIpQLSeSjWaX7p7PqswH7nOLQlO_txp3W9W_XRi-jNCWUU4oXD9MdA/viewform?usp=header" 
+       target="_blank" 
+       rel="noopener noreferrer" 
+       class="feedback-button"
+       aria-label="Provide feedback on the website">
+        <span>💬</span>
+        <span>Feedback</span>
+    </a>
+</body>
+</html>
